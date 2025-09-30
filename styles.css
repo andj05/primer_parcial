@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #2c3e50;
+    background: linear-gradient(to bottom, #e3f2fd 0%, #ffffff 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 50%, #2196f3 100%);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg>');
+    opacity: 0.3;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+    animation: fadeInDown 1s ease;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    font-weight: 300;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Content */
+main {
+    padding: 60px 0;
+}
+
+.intro {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(33, 150, 243, 0.15);
+    margin-bottom: 60px;
+    border-left: 6px solid #42a5f5;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.intro h2 {
+    color: #2196f3;
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.intro p {
+    font-size: 1.2rem;
+    line-height: 2;
+    color: #546e7a;
+}
+
+/* Lugares Turísticos */
+.lugares-turisticos {
+    margin: 60px 0;
+}
+
+.lugares-turisticos h2 {
+    text-align: center;
+    color: #2196f3;
+    font-size: 3rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(33, 150, 243, 0.1);
+}
+
+.lugares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.lugar-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(33, 150, 243, 0.12);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+}
+
+.lugar-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 40px rgba(33, 150, 243, 0.25);
+    border-color: #64b5f6;
+}
+
+.imagen-lugar {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+.imagen-lugar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.lugar-card:hover .imagen-lugar img {
+    transform: scale(1.1);
+}
+
+/* Placeholder para imágenes que no cargan */
+.imagen-lugar::after {
+    content: '🏝️';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    opacity: 0.3;
+}
+
+.contenido-lugar {
+    padding: 30px;
+}
+
+.contenido-lugar h3 {
+    color: #2196f3;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.contenido-lugar p {
+    color: #607d8b;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Call to Action */
+.cta {
+    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 50%, #2196f3 100%);
+    color: white;
+    padding: 80px 50px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 80px 0;
+    box-shadow: 0 10px 40px rgba(33, 150, 243, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.cta h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.cta p {
+    font-size: 1.3rem;
+    margin-bottom: 35px;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-principal {
+    background: white;
+    color: #2196f3;
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+.btn-principal:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    background: #f5f5f5;
+}
+
+.btn-principal:active {
+    transform: scale(1.02);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 -4px 20px rgba(33, 150, 243, 0.2);
+}
+
+footer p {
+    margin: 12px 0;
+    opacity: 0.95;
+    font-size: 1.05rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .lugares-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .intro {
+        padding: 30px;
+    }
+    
+    .intro h2 {
+        font-size: 2rem;
+    }
+    
+    .lugares-turisticos h2 {
+        font-size: 2.2rem;
+    }
+    
+    .cta {
+        padding: 50px 30px;
+    }
+    
+    .cta h2 {
+        font-size: 2rem;
+    }
+    
+    .imagen-lugar {
+        height: 200px;
+    }
+    
+    .contenido-lugar {
+        padding: 25px;
+    }
+}
